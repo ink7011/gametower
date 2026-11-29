@@ -1,0 +1,922 @@
+{
+  "meta": {
+    "title": "UniPat Interactive Knowledge Atlas",
+    "subtitle": "AI 数据 · 评测 · 产业知识宇宙",
+    "brand": "SHUAMONE",
+    "cutoff": "研究截止日 2026-11-28",
+    "tagline": "Explore a universe of knowledge.",
+    "legend": {
+      "concept": "概念", "tech": "技术", "company": "公司", "product": "产品 / 基准",
+      "business": "商业模式", "chain": "因果链 / 闭环", "question": "研究问题", "risk": "风险", "pr": "品牌与传播"
+    },
+    "docIndex": [
+      {"file": "00_Executive_Summary.md", "label": "00 · Executive Summary", "desc": "三分钟讲清产业，五分钟讲清 UniPat"},
+      {"file": "01_Industry_Knowledge_Map.md", "label": "01 · 行业知识地图", "desc": "15 个核心概念 + 产业链 + 术语表"},
+      {"file": "02_Technology_Landscape.md", "label": "02 · 技术地图", "desc": "数据、评测、Agent、RL 与 AI for Science"},
+      {"file": "03_Company_Landscape.md", "label": "03 · 公司地图", "desc": "按业务环节分类的公司画像"},
+      {"file": "04_Business_Models.md", "label": "04 · 商业模式地图", "desc": "谁付钱、怎么收费、什么构成壁垒"},
+      {"file": "05_Industry_Competition.md", "label": "05 · 竞争与演进", "desc": "五条因果链与六个结构性争议"},
+      {"file": "06_UniPat_Company_Deep_Dive.md", "label": "06 · UniPat 专项", "desc": "公司、产品、商业化与 Unknown 清单"},
+      {"file": "07_Public_Opinion_Monitoring.md", "label": "07 · 公开舆情", "desc": "近 12 个月讨论与 A/B/C/D 分级核查"},
+      {"file": "08_Reputation_Risk_Map.md", "label": "08 · 声誉风险地图", "desc": "九类风险与沟通预案"},
+      {"file": "09_PR_Strategy_and_Content_Ideas.md", "label": "09 · PR 战略与内容", "desc": "品牌议题、选题栏目与响应流程"},
+      {"file": "10_Source_Library.md", "label": "10 · 来源库", "desc": "一手 / 二手 / 社区来源索引"}
+    ]
+  },
+  "regions": [
+    {"id": "galaxy", "name": "产业概念星系", "en": "Concept Galaxy", "color": "#3A729B", "doc": "01_Industry_Knowledge_Map.md",
+     "desc": "15 个核心概念的因果关系：数据 → 环境 → 评测 → RL → 迭代。每个概念回答六个问题：解决什么、为什么需要、怎么做、谁提供、如何连接、价值与限制。"},
+    {"id": "tech", "name": "技术前沿", "en": "Technology Frontiers", "color": "#7663AA", "doc": "02_Technology_Landscape.md",
+     "desc": "评测方法、Agent 基础设施、强化学习与 AI for Science 的技术演进、当前瓶颈与代表论文。"},
+    {"id": "companies", "name": "公司格局", "en": "Company Landscape", "color": "#7CB8D4", "doc": "03_Company_Landscape.md",
+     "desc": "按业务环节分类的公司地图——不是排行榜。每家公司标注与 UniPat 的关系：直接竞争 / 上下游 / 潜在合作 / 间接参照。"},
+    {"id": "business", "name": "商业模式", "en": "Business Models", "color": "#C9962E", "doc": "04_Business_Models.md",
+     "desc": "AI 数据评测产业怎么赚钱：价值梯度、口径陷阱与判断数据公司价值的五个指标。"},
+    {"id": "competition", "name": "竞争与演进", "en": "Competition & Evolution", "color": "#DE8A74", "doc": "05_Industry_Competition.md",
+     "desc": "五条因果链回答'上游变化如何影响下游'，六个结构性争议回答'行业正在吵什么'。"},
+    {"id": "unipat", "name": "UniPat 专项", "en": "UniPat Deep Dive", "color": "#32648C", "doc": "06_UniPat_Company_Deep_Dive.md",
+     "desc": "公司定位、18 项技术产出、商业化三层口径（官网可核 / 公司自述 / 媒体传闻）与 Unknown 清单。"},
+    {"id": "pr", "name": "舆情与声誉", "en": "PR & Reputation", "color": "#6FC0A4", "doc": "07_Public_Opinion_Monitoring.md",
+     "desc": "近 12 个月公开舆情的 A/B/C/D 分级、九类声誉风险与可执行的 PR 战略。"}
+  ],
+  "nodes": [
+    {"id": "industry-loop", "name": "产业闭环", "type": "chain", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "二、产业链地图（Mermaid）",
+     "summary": "大模型产业正在从'造模型'转向'让模型真正干活'，支撑这一转变的是一层基础设施闭环：训练数据 → 可验证环境 → 评测标准 → 强化学习反馈 → 模型迭代。",
+     "points": [
+      "【事实】闭环五环节：训练数据 → 可验证环境 → 评测标准 → RL 反馈 → 模型迭代，业界称为'后训练 / 反馈层'。",
+      "【分析】核心经济学变化：数据采购计价单位从'标注条数 / 人工工时'变成'专家小时 + 可验证轨迹'。",
+      "【分析】三条主线同时发生：数据稀缺（公开语料见顶）、评测失效（静态榜饱和 + 污染 + harness 差异）、环境成为新战场。",
+      "【事实】标志性事件：2025-06 Meta 以 143 亿美元买入 Scale AI 49% 股权后客户陆续撤单，中立性成为数据 / 评测公司最值钱的资产。"
+     ],
+     "conn": [{"to": "expert-data", "label": "依赖专家供给"}, {"to": "rl-environment", "label": "环境是新战场"}, {"to": "benchmark", "label": "评测即产品"}, {"to": "value-ladder", "label": "价值梯度"}],
+     "src": [{"l": "腾讯新闻行业分析 2026-11-20", "u": "https://news.qq.com/rain/a/20261120A045BY00"}]},
+
+    {"id": "ai-data-infra", "name": "AI Data Infrastructure", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.1 AI Data Infrastructure",
+     "summary": "把散落的原始数据变成模型可消费、可验证、可追溯的资产——解决'数据从哪来、质量怎么管、如何合规使用'。",
+     "points": [
+      "技术实现：采集 → 清洗/去重/过滤 → 标注/专家判断 → 合成增强 → 质量评估 → 版本管理 → 分发 API。",
+      "谁提供：Scale AI、Surge AI、Mercor、Turing、Invisible、Snorkel AI；国内海天瑞声、Humanlaya、Copula Lab、UniPat。",
+      "价值在于'可验收的质量标准'而非工时；限制是人力密集、毛利受专家分成挤压、客户高度集中。",
+      "理解程度：基础"
+     ],
+     "conn": [{"to": "training-data", "label": "包含"}, {"to": "data-annotation", "label": "底层工序"}, {"to": "expert-data", "label": "稀缺层"}],
+     "src": [{"l": "外滩大会专家观点 2025-09", "u": "https://www.donews.com/news/detail/1/6114346.html"}]},
+
+    {"id": "training-data", "name": "Training Data", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.2 AI Training Data",
+     "summary": "为模型提供知识、能力与行为范式：预训练决定知识底座，后训练决定'能不能干活'。",
+     "points": [
+      "技术实现：网页文本/书籍/代码/多模态语料 → 质量分类器 → 去重 → 分词 → 训练；后训练阶段用 SFT 样本、偏好对、rubric 评分与成功/失败轨迹。",
+      "训练数据 ← 评测失败轨迹 ← RL 环境 rollout ← 用户反馈回流，是一个循环而非单向流。",
+      "【分析】通用语料已商品化；稀缺的是'专家判断过程'与'可验证轨迹'。"
+     ],
+     "conn": [{"to": "expert-data", "label": "稀缺来源"}, {"to": "synthetic-data", "label": "互补"}, {"to": "evaluation-data", "label": "严格隔离"}]},
+
+    {"id": "evaluation-data", "name": "Evaluation Data", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "四、容易混淆的概念辨析",
+     "summary": "与 Training Data 的区别：前者用于学习，后者用于考试；两者混用会导致数据污染。",
+     "points": [
+      "【分析】隐藏集 / 私有集是防止混用的主要解法。",
+      "PaperBenchX 93 题中 81 题留存不公开；SPU 声明检测到污染即退役对应任务。"
+     ],
+     "conn": [{"to": "data-contamination", "label": "混用风险"}, {"to": "benchmark", "label": "承载形式"}]},
+
+    {"id": "expert-data", "name": "Expert Data", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.3 Human Data / Expert Data",
+     "summary": "提供互联网上不存在的判断——律师怎么改条款、医生如何在信息不全时取舍、工程师如何恢复失败。模型能从书里学到'做完的样子'，但学不到'怎么做'。",
+     "points": [
+      "技术实现：按资质筛选专家 → 出题/写标准答案 → 设计 rubric → 质检与一致性校验 → 按专家小时或任务计价。",
+      "市场价约 $50–250/h 专家出题判分；Surge AI 约 5 万合约专家、Mercor 专家库数百万、TalentsAI 10 万+。",
+      "【分析】壁垒不是'人数量'，而是资质验证、供给组织、rubric 复用率与中立性。Surge 110 人做到 12 亿美元收入、人均近千万美元。",
+      "限制：供给扩张依赖人才市场、议价与劳动伦理风险。",
+      "理解程度：基础"
+     ],
+     "conn": [{"to": "benchmark", "label": "rubric 双重身份"}, {"to": "surge-ai", "label": "代表公司"}, {"to": "uniscientist", "label": "UniPat 实现"}, {"to": "rubric-reward", "label": "变成训练信号"}],
+     "src": [{"l": "jimmy research 后训练人类数据", "u": "https://jimmyresearch.com/AIdata/llm/posttrain-human"}, {"l": "数据军备竞赛", "u": "https://news.qq.com/rain/a/20261120A045BY00"}]},
+
+    {"id": "synthetic-data", "name": "Synthetic Data", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.4 Synthetic Data",
+     "summary": "突破真实数据数量与隐私限制、覆盖罕见场景。自动驾驶真实标注约 6 美元/张，合成约 6 美分/张。",
+     "points": [
+      "Nemotron-CC 用 6.3T tokens（含 1.9T 合成）；BeyondWeb 8B 模型 63.7% vs 原始 Web 56.6%。",
+      "质量验证：LLM 生成/改写 → 质量分类器集成 → 多样性筛选 → 下游消融验证；不能只看单条样本，要看整体分布覆盖。",
+      "限制：偏见放大、幻觉、多次迭代导致模型崩溃；常与真实数据混合使用。",
+      "理解程度：中级"
+     ],
+     "conn": [{"to": "data-quality", "label": "验证体系"}, {"to": "expert-data", "label": "替代边界"}],
+     "src": [{"l": "数据工程分析 2026-03", "u": "https://tuntang.top/column/data-engineering-2026-03-28"}]},
+
+    {"id": "data-annotation", "name": "Data Annotation", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.5 Data Annotation",
+     "summary": "把原始样本变成带标签的训练/评测样本——正在被自动化吃掉的底层工序。",
+     "points": [
+      "纯人工份额从 2023 年 68% 降至 2026 年 29%；2026 年自动化渗透率首次过半（52.4%，财通证券口径，单一来源待复核）。",
+      "海天瑞声 2026 上半年毛利率从 Q1 的 56.43% 降至 41.63%，Q2 净利同比降 60.1%——'卖工时'模式的典型挤压。",
+      "价值正在向专家判断迁移。"
+     ],
+     "conn": [{"to": "expert-data", "label": "价值迁移方向"}]},
+
+    {"id": "model-evaluation", "name": "Model Evaluation", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.6 Model Evaluation",
+     "summary": "回答'模型到底行不行'的完整过程——榜单分数与真实业务表现脱钩，企业采购需要验收依据。",
+     "points": [
+      "技术实现：静态题集 → 自动指标/人工/LLM 判官 → 统计分析（置信区间、显著性）。",
+      "评测 → 失败分析 → 数据策划 → RL → 模型改进，构成反馈闭环（Chain 3）。",
+      "价值在'信任基础设施'；限制是判官偏差、污染、harness 差异。"
+     ],
+     "conn": [{"to": "benchmark", "label": "标准化封装"}, {"to": "chain3", "label": "训练评测闭环"}]},
+
+    {"id": "benchmark", "name": "Benchmark", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.7 Benchmark",
+     "summary": "统一、可重复、可比较的测试集与评分规则。Benchmark ≠ Evaluation：前者是冻结的题+规则+榜（标准化考卷），后者是了解能力的整个过程（实地侦察）。",
+     "points": [
+      "现代基准强调隐藏集与防污染；一旦成为行业标准可持续'收租'。",
+      "【事实】基准结论有'保质期'：BabyVision 榜首 7 个月从 49.7% 升至 91.3%。",
+      "会被刷榜、污染；任务定义权 + 评分标准权 + 反馈数据权 = 判卷权。"
+     ],
+     "conn": [{"to": "static-benchmark", "label": "形态"}, {"to": "dynamic-benchmark", "label": "形态"}, {"to": "data-contamination", "label": "威胁"}]},
+
+    {"id": "reinforcement-learning", "name": "Reinforcement Learning", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.8 Reinforcement Learning",
+     "summary": "让模型通过'试错 + 奖励'学会完成多步任务——SFT 只能教'正确答案长什么样'，RL 能教'在什么状态下该做什么动作'。",
+     "points": [
+      "技术实现：策略模型在环境中采样轨迹 → 奖励模型/验证器给分 → PPO / GRPO 更新策略。",
+      "RL 是评测与训练的交汇点——评测用的验证器可直接变成奖励函数。",
+      "限制：奖励黑客（reward hacking）与环境构建成本。"
+     ],
+     "conn": [{"to": "rl-environment", "label": "需要环境"}, {"to": "rl-methods", "label": "方法族"}]},
+
+    {"id": "rl-environment", "name": "RL Environment", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.9 RL Environment",
+     "summary": "提供可反复练手、自动判分的世界（假 ERP、假客服后台、带 bug 的代码仓库）——考场即健身房。",
+     "points": [
+      "规模从标准环境几百至两千美元/任务，到复刻整家公司约 30 万美元。",
+      "谁提供：Surge AI、Mercor（收购 Deeptune）、Mechanize、Prime Intellect（2500+ 社区环境）、HUD；Anthropic 内部讨论年投入 10 亿美元+。",
+      "【分析】最稀缺、议价能力最强；限制是维护成本高、需求变化快、可能被实验室'招安'。",
+      "理解程度：中级"
+     ],
+     "conn": [{"to": "computer-use", "label": "承载形式"}, {"to": "prime-intellect", "label": "代表公司"}, {"to": "saas-bench", "label": "UniPat 实现"}],
+     "src": [{"l": "RL 环境供给侧", "u": "https://www.qlwb.com.cn/detail/28195290.html"}]},
+
+    {"id": "agent-evaluation", "name": "Agent Evaluation", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.10 Agent Evaluation",
+     "summary": "评测'完成一件事'的能力，而不是'回答一道题'——中间任一步出错，末端答案再漂亮也无用。",
+     "points": [
+      "技术实现：记录完整轨迹 → 检查中间检查点 + 最终工件 → 过程分/结果分分开计算。",
+      "SaaS-Bench 用 Checkpoint Score 与 Resolved Score 双指标。",
+      "企业采购刚需；限制是环境真实度、判官可靠性和成本。"
+     ],
+     "conn": [{"to": "saas-bench", "label": "代表实现"}, {"to": "multi-step-eval", "label": "技术细节"}]},
+
+    {"id": "coding-agent", "name": "Coding Agent", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.11 Coding Agent",
+     "summary": "在真实代码库中完成修 bug、加功能、版本升级——Agent 商业化最成熟的场景。",
+     "points": [
+      "难度递进：SWE-bench（单轮）→ EvoCode-Bench（多轮需求变更）→ RoadmapBench（版本升级）。",
+      "价值明确（可替代工程时间）；限制是长链条回归失败、需求漂移。"
+     ],
+     "conn": [{"to": "evocode-bench", "label": "UniPat 实现"}, {"to": "cognition", "label": "代表公司"}]},
+
+    {"id": "computer-use", "name": "Computer Use", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.12 Computer Use",
+     "summary": "让 Agent 像人一样操作 GUI、浏览器、桌面软件——大量企业工作没有 API，只能走界面。",
+     "points": [
+      "技术实现：截图/DOM → 动作空间（点击、输入、滚动）→ 状态追踪；需沙箱隔离防提示注入。",
+      "【事实】SaaS-Bench 最高 Resolved Score 仅 31.1%——'会点按钮'与'能干活'是两回事。",
+      "是 Agent 从'聊天'走向'执行'的关键一步。"
+     ],
+     "conn": [{"to": "saas-bench", "label": "真实环境评测"}]},
+
+    {"id": "ai-for-science", "name": "AI for Science", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.13 AI for Science",
+     "summary": "加速假设生成、实验设计、数据分析与发现——从'计算候选'到'自建湿实验室'分层。",
+     "points": [
+      "链条：科学数据 → 研究 Agent → 假设 → 实验 → 验证 → 发现（Chain 4）。",
+      "代表：FutureHouse（Robin 发表于 Nature）、Edison Scientific（Kosmos）、Lila Sciences、Sakana AI、Google Co-Scientist。",
+      "价值极高但周期长；限制是湿实验成本、可复现性、验证标准。"
+     ],
+     "conn": [{"to": "scientific-intelligence", "label": "能力层"}, {"to": "futurehouse", "label": "代表机构"}, {"to": "chain4", "label": "因果链"}]},
+
+    {"id": "scientific-intelligence", "name": "Scientific Intelligence", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.14 Scientific Intelligence",
+     "summary": "衡量 AI 是否具备'像科学家一样思考'——不止会算，还要会判断什么值得算。科研 Agent 的瓶颈不在工具使用，而在'选对物理量、推翻错误假设'。",
+     "points": [
+      "UniScientist：4,700+ 样本、50+ 学科、每题 20+ 可验证 rubric；SPU：116 任务、4,207 湿实验做隐藏答案。",
+      "【分析】是 AI for Science 的能力层，介于通用 Agent 与具体科学发现之间；是科研 Agent 的差异化壁垒。",
+      "理解程度：高级"
+     ],
+     "conn": [{"to": "uniscientist", "label": "UniPat 实现"}, {"to": "spu", "label": "UniPat 实现"}]},
+
+    {"id": "prediction-intelligence", "name": "Prediction Intelligence", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "1.15 Prediction Intelligence",
+     "summary": "让模型对未来事件给出可校准的概率判断，并在事件结束后自动获得反馈——预测是唯一天然自带'未来验证'信号的任务。",
+     "points": [
+      "Train-on-Future：用未来结果作为训练标签；动态 Elo 榜；AI-native 预测 API。",
+      "EchoZ-1.0 在 2026-03-27 快照中 Elo 1034.2，略高于 Gemini-3.1-Pro 1032.2（公司口径）。",
+      "限制：事件定义、时点争议、样本偏差；官方页面示例被指出使用了已决事件。",
+      "理解程度：高级"
+     ],
+     "conn": [{"to": "echo", "label": "UniPat 实现"}],
+     "src": [{"l": "Echo 官方博客", "u": "https://unipat.ai/blog/Echo"}, {"l": "xiaopingfeng §08", "u": "https://xiaopingfeng.com/graph/neolab/unipat-ai.html"}]},
+
+    {"id": "confusing-pairs", "name": "易混淆概念辨析", "type": "question", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "四、容易混淆的概念辨析",
+     "summary": "九组最容易混淆的概念对：Benchmark vs Evaluation、Training vs Evaluation Data、Model vs Harness、静态 vs 动态基准、Expert Data vs Annotation 等。",
+     "points": [
+      "Benchmark vs Evaluation：前者是冻结的尺子，后者是完整测量过程。",
+      "Model vs Harness：同一模型换 harness 分数会变——SaaS-Bench 中 GPT-5.6 sol 从 17.9% → 29.2%。",
+      "Expert Data vs Annotation：前者卖判断，后者卖工时；价格相差一个量级。",
+      "Discovery vs Reproduction：PaperBenchX 测复现不测发现；'跑通'不等于'科学声明被证据支持'。",
+      "融资金额 vs 收入、合作伙伴 vs 付费客户：见商业模式章的口径陷阱。"
+     ],
+     "conn": [{"to": "benchmark", "label": "辨析"}, {"to": "agent-harness", "label": "辨析"}]},
+
+    {"id": "glossary", "name": "术语表", "type": "concept", "region": "galaxy", "doc": "01_Industry_Knowledge_Map.md", "docAnchor": "三、术语表（Glossary）",
+     "summary": "26 个核心术语的一句话解释与通俗类比：从 Benchmark（标准化考卷）到 Train-on-Future（用开奖结果练预测）。",
+     "points": [
+      "Harness = 考场布置与考试规则；Rubric = 阅卷评分细则；Verifier = 自动阅卷机。",
+      "Reward Hacking = 背答案而不是学会；Data Contamination = 考前泄题。",
+      "Checkpoint Score = 分步得分；Resolved Score = 是否真正办成。",
+      "完整术语表见原文档 01 章。"
+     ],
+     "conn": [{"to": "industry-loop", "label": "语境"}]},
+
+    {"id": "static-benchmark", "name": "Static Benchmark", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "B1. Static Benchmark",
+     "summary": "固定题集 + 准确率，从 MMLU 到 SWE-bench。业界经验：最强模型正确率超 90% 的基准基本失效。",
+     "points": [
+      "瓶颈：饱和后无法区分前沿模型，叠加污染与针对榜单优化，区分度快速衰减。",
+      "实例：BabyVision 榜首 7 个月从 49.7% 到 91.3%。"
+     ],
+     "conn": [{"to": "dynamic-benchmark", "label": "演进方向"}, {"to": "babyvision", "label": "案例"}]},
+
+    {"id": "dynamic-benchmark", "name": "Dynamic Benchmark", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "B2. Dynamic Benchmark",
+     "summary": "持续更新题目、隐藏答案、报名后运行——对抗饱和与污染的形态。",
+     "points": [
+      "代表：Monthly-SWEBench（每月约 100 道新合并 PR 任务）、Echo Leaderboard（多点对齐 Elo）、SPU（16 私有任务）。",
+      "瓶颈：运维成本高、跨期可比性差。"
+     ],
+     "conn": [{"to": "echo", "label": "案例"}, {"to": "other-products", "label": "Monthly-SWEBench"}]},
+
+    {"id": "human-eval", "name": "Human Evaluation", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "B3. Human Evaluation",
+     "summary": "专家按 rubric 打分或两两比较；演进为专家 + 盲评 + 一致性统计。",
+     "points": [
+      "瓶颈：贵、慢、专家分歧；需要报告置信区间而非平均分。",
+      "Benchmark.ai 方法：Bradley–Terry + bootstrap 95% CI。"
+     ],
+     "conn": [{"to": "expert-data", "label": "依赖专家"}, {"to": "model-as-judge", "label": "对比"}]},
+
+    {"id": "model-as-judge", "name": "Model-as-a-Judge", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "B4. Model-as-a-Judge",
+     "summary": "用 LLM 按 rubric 给输出打分。偏差：位置、长度、自我增强、慈悲偏差；有研究发现对抗场景下最强裁判错误率超 50%。",
+     "points": [
+      "固定 rubric 可把 IPI / TOV 分别降低 16.1% / 11.0%。",
+      "代表论文：LLM-as-a-Judge Survey（EMNLP 2025）、CALM、Preference Leakage（ICLR 2026）。",
+      "【推论】裁判本身必须被基准化（benchmark the benchmarker）。"
+     ],
+     "conn": [{"to": "human-eval", "label": "替代与互补"}, {"to": "eval-reliability", "label": "可靠性"}],
+     "src": [{"l": "LLM-as-a-Judge 项目页", "u": "http://llm-as-a-judge.github.io"}]},
+
+    {"id": "real-task-eval", "name": "Real-world Task Evaluation", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "B5. Real-world Task Evaluation",
+     "summary": "把真实软件/SaaS/终端环境搬进沙箱，检查最终工件与中间状态。",
+     "points": [
+      "代表：SaaS-Bench（23 系统/106 任务，最高 Resolved 31.1%）、PaperBenchX、SPU。",
+      "瓶颈：环境维护成本、验证器正确性（SaaS-Bench 曾出现时区敏感导致误判 0 分的 issue #16）。"
+     ],
+     "conn": [{"to": "saas-bench", "label": "代表"}, {"to": "papabenchx", "label": "代表"}]},
+
+    {"id": "eval-reliability", "name": "Evaluation Reliability", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "B6. Evaluation Reliability",
+     "summary": "控制变量（模型、harness、推理强度、裁判、随机种子），报告置信区间与显著性。",
+     "points": [
+      "SaaS-Bench：同一模型换 harness，Resolved 从 17.9% 变 29.2%。",
+      "SPU：推理拉满使运行时间中位数涨 4.8 倍、成本涨 5.3 倍，得分几乎不变。",
+      "威胁：BenchJack 漏洞扫描器对 8 个主流 Agent 基准取得近满分——攻击评测管线而非模型。"
+     ],
+     "conn": [{"to": "agent-harness", "label": "变量"}, {"to": "spu", "label": "证据"}]},
+
+    {"id": "agent-harness", "name": "Agent Harness", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "C1. Agent Harness",
+     "summary": "决定模型如何接收工具、如何循环、如何终止、如何记录轨迹——适配差异会系统改变排名。",
+     "points": [
+      "演进：简单 prompt loop → ReAct → 原生 harness（Codex CLI、Claude Code）→ 标准化适配层（Harbor adapter）。",
+      "Harbor 通过 adapter parity verification 要求适配后与原榜统计等价。"
+     ],
+     "conn": [{"to": "harbor", "label": "代表公司"}, {"to": "eval-reliability", "label": "影响评测"}]},
+
+    {"id": "tool-calling", "name": "Tool Calling / MCP", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "C2. Tool Calling / MCP",
+     "summary": "模型输出结构化函数调用，外部系统执行并返回结果；MCP 成为事实标准。",
+     "points": [
+      "瓶颈：工具 schema 质量、长会话中的调用有效性；Prime Inference 强制校验 tool schema。",
+      "代表：Anthropic MCP、OpenAI Agents SDK。"
+     ],
+     "conn": [{"to": "coding-agent", "label": "基础能力"}]},
+
+    {"id": "sandbox-env", "name": "Sandbox / Browser Environment", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "C3. Coding Environment / Sandbox",
+     "summary": "隔离的仓库 + 终端 + 依赖（E2B、Modal、Prime Sandboxes microVM 约 $0.08/h 起）；浏览器环境（Browserbase + Stagehand、ClawBench 五层轨迹）。",
+     "points": [
+      "瓶颈：提示注入后的爆炸半径——必须沙箱化。",
+      "真实网站状态变化、反爬、验证困难是浏览器环境的固有难点。"
+     ],
+     "conn": [{"to": "e2b-browserbase", "label": "代表公司"}, {"to": "computer-use", "label": "支撑"}]},
+
+    {"id": "multi-step-eval", "name": "Multi-step Task Evaluation", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "C5. Multi-step Task Evaluation",
+     "summary": "分步检查 + 最终验证；区分过程分与结果分。",
+     "points": [
+      "EvoCode-Bench：MT@4 与 SR，单轮分比多轮高 22–40 分。",
+      "Vibe-Coding Arena：人类与 Agent 协作的过程分。",
+      "瓶颈：长链条中的回归失败、需求冲突。"
+     ],
+     "conn": [{"to": "evocode-bench", "label": "代表"}]},
+
+    {"id": "rl-methods", "name": "RL 方法族", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "D. Reinforcement Learning",
+     "summary": "RLHF（人类偏好）→ RLAIF（AI 反馈）→ Outcome/Process Reward → Verifiable Reward → Environment-based RL 的演进谱系。",
+     "points": [
+      "Outcome-based Reward 简单可验证但稀疏、易奖励黑客；Process-based Reward 给步骤分但标注贵。",
+      "Verifiable Reward 仅限可验证任务：数学、代码、SPU 排序（Spearman）。",
+      "【分析】关键融合点：评测验证器 = 奖励函数。这是评测公司天然能变成训练数据公司的原因。"
+     ],
+     "conn": [{"to": "reinforcement-learning", "label": "上位概念"}, {"to": "rubric-reward", "label": "UniPat 路线"}]},
+
+    {"id": "rubric-reward", "name": "Rubric-as-Reward", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "A1. Expert Data",
+     "summary": "专家写的评分标准同时服务评测（判卷）与训练（奖励函数）——让专家数据从'一次性交付'变成'可复用的评分资产'。",
+     "points": [
+      "【推论】这是 UniPat'评测 + 数据'复合路线的技术根基，也是资本看重它的核心逻辑。",
+      "ExpertEval 平均 21.83 条 rubric/例；UniScientist 每题 20+ 可验证 rubric。"
+     ],
+     "conn": [{"to": "expert-data", "label": "来源"}, {"to": "unipat-loop", "label": "UniPat 核心方法"}, {"to": "rl-methods", "label": "RL 衔接"}]},
+
+    {"id": "data-quality", "name": "Data Quality", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "A4. Data Quality",
+     "summary": "多分类器集成 + 启发式过滤 + 模型判断 + 下游消融验证；演进为领域 rubric。",
+     "points": [
+      "VALID² 框架：鲜活度、真实性、大样本、完整性、多样性、高知识密度。",
+      "瓶颈：质量与数量的帕累托权衡；领域迁移时标准失效。"
+     ],
+     "conn": [{"to": "synthetic-data", "label": "验证合成数据"}]},
+
+    {"id": "data-contamination", "name": "Data Contamination", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "A5. Data Contamination",
+     "summary": "测试数据进入训练语料导致分数虚高——'考前泄题'。检测从静态重叠分析演进到行为探针。",
+     "points": [
+      "实践：SPU 声明检测污染会退役对应任务；PaperBenchX 93 题中 81 题留存。",
+      "瓶颈：闭源模型难以直接检测；公开任务迟早进入预训练语料。",
+      "【推论】'基准寿命'会成为可管理的运维指标。"
+     ],
+     "conn": [{"to": "evaluation-data", "label": "混用后果"}, {"to": "benchmark", "label": "威胁"}]},
+
+    {"id": "scientific-benchmark", "name": "Scientific Benchmark", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "E. AI for Science",
+     "summary": "科研能力评测：PaperBenchX（93 任务，最强完整复现 13.98%）、ScienceVision（250 专家题，最高 0.53）、SPU。",
+     "points": [
+      "Scientific Data：SPU 基于 4,207 个湿实验、85 篇 Nature 系列论文。",
+      "【分析】科研判断的分水岭：领先模型的差别不在'会不会用工具'，而在'选对物理量、理解计算量与测量量的关系、在 commonsense 失效时找到真正机制'。",
+      "复现 ≠ 发现；主要覆盖可计算科学。"
+     ],
+     "conn": [{"to": "papabenchx", "label": "代表"}, {"to": "spu", "label": "代表"}, {"to": "scientific-intelligence", "label": "能力层"}]},
+
+    {"id": "research-agents", "name": "Research Agents", "type": "tech", "region": "tech", "doc": "02_Technology_Landscape.md", "docAnchor": "E. AI for Science",
+     "summary": "文献 → 假设 → 实验 → 分析的科研自动化 Agent。",
+     "points": [
+      "FutureHouse Robin 发表于 Nature（2026-05）；Edison Kosmos 12–48 小时完成博士级工作。",
+      "Lila Sciences 三个月 2,942 个催化剂实验收敛到 6 个家族。",
+      "瓶颈：长链条失控、缺探索性数据分析、验证与复现成本。"
+     ],
+     "conn": [{"to": "futurehouse", "label": "代表"}, {"to": "edison", "label": "代表"}]},
+
+    {"id": "openai", "name": "OpenAI", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "A. 基础模型与模型实验室",
+     "summary": "前沿模型与 Agent 平台（GPT 系列、Codex、ChatGPT）。与 UniPat 关系：上下游 + 潜在客户；其模型被 UniPat 基准收录。",
+     "points": [
+      "商业模式：API + 订阅 + 企业合同；壁垒是模型能力、生态、数据闭环。",
+      "品牌叙事：'通用智能造福人类'。",
+      "其技术报告是否引用 UniPat 基准 Unknown。"
+     ],
+     "conn": [{"to": "unipat-profile", "label": "被评测方"}]},
+
+    {"id": "anthropic", "name": "Anthropic", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "A. 基础模型与模型实验室",
+     "summary": "安全导向前沿模型（Claude、Claude Code、Computer Use）。SaaS-Bench / SPU 均评测其模型。",
+     "points": [
+      "Constitutional AI；内部讨论年投 10 亿美元+ 做 RL 环境。",
+      "品牌叙事：'可信、可解释的 AI'。与 UniPat 关系：上下游 + 潜在客户。"
+     ],
+     "conn": [{"to": "rl-environment", "label": "重金投入"}, {"to": "unipat-profile", "label": "被评测方"}]},
+
+    {"id": "qwen", "name": "Alibaba Qwen", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "A. 基础模型与模型实验室",
+     "summary": "中国开源模型主力。与 UniPat 是全行业最复杂的关系：投资人（传闻）+ 基座提供方 + 被评测对象三重身份，利益冲突需披露。",
+     "points": [
+      "【事实】Qwen3.5 模型卡引用 BabyVision——UniPat 唯一核到的第三方采用。",
+      "创始人李宽出身通义实验室；多款 UniPat 模型基于 Qwen 权重。",
+      "【分析】这是 UniPat 声誉风险 P0 的结构性来源，不是已证实的不当行为。"
+     ],
+     "conn": [{"to": "risk-conflict", "label": "风险来源"}, {"to": "unipat-profile", "label": "三重身份"}],
+     "src": [{"l": "Qwen3.5 模型卡", "u": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"}]},
+
+    {"id": "deepseek", "name": "DeepSeek", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "A. 基础模型与模型实验室",
+     "summary": "高效开源模型（V 系列、R1）。R1 推动了 RL 范式；模型被 UniPat 基准收录。潜在客户 / 参照。"},
+
+    {"id": "moonshot", "name": "Moonshot AI", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "A. 基础模型与模型实验室",
+     "summary": "长上下文与 Agent（Kimi 系列）。Kimi K2.5 登上 BabyVision 榜；UniPat CTO 陈亮曾任职其多模态组。潜在客户。"},
+
+    {"id": "google-deepmind", "name": "Google DeepMind", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "A. 基础模型与模型实验室",
+     "summary": "研究与模型双轮（Gemini、Co-Scientist、Alpha 系列）。Co-Scientist 发表于 Nature；收购 Mechanize 人才。科研 Agent 对标的间接参照。"},
+
+    {"id": "meta", "name": "Meta", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "A. 基础模型与模型实验室",
+     "summary": "开源模型 + 社交生态。143 亿美元入股 Scale AI 49% 改变了产业中立性格局——间接参照。"},
+
+    {"id": "scale-ai", "name": "Scale AI", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "B. 数据、标注与专家数据",
+     "summary": "老牌数据标注 → 政企 AI 总包。Meta 入股后客户流失，成为'中立性丧失'的反面教材。与 UniPat：直接竞争 + 反面教材。",
+     "points": [
+      "2026 企业应用 ARR 约 2 亿美元（转述口径）。",
+      "【分析】中立性丧失带来市场空白——这是 UniPat 类公司存在的机会窗口。"
+     ],
+     "conn": [{"to": "risk-conflict", "label": "先例"}, {"to": "expert-data", "label": "业务"}]},
+
+    {"id": "surge-ai", "name": "Surge AI", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "B. 数据、标注与专家数据",
+     "summary": "高价精品专家数据：'不打广告的名师工作室'。与 UniPat：直接竞争（美国对标），路线最接近'专家数据 + 自建评测'。",
+     "points": [
+      "2024 收入超 10 亿美元、110 人、零外部融资、一直盈利，只服务 5 家顶级实验室。",
+      "卖的是'贵而准'的交付物，不是博士的一小时；按任务/项目计价，不卖工时。",
+      "【分析】人均产出行业标杆：壁垒在质量苛求而非规模。"
+     ],
+     "conn": [{"to": "expert-data", "label": "代表"}, {"to": "unipat-profile", "label": "对标"}]},
+
+    {"id": "mercor", "name": "Mercor", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "B. 数据、标注与专家数据",
+     "summary": "专家网络平台（收购 Deeptune 进入环境业务）。与 UniPat：直接竞争（商业模式对标）。",
+     "points": [
+      "2026-11 D 轮 7.5 亿美元、估值 200 亿；毛收入年化约 30 亿，但 60–70% 转付专家。",
+      "约 91% 收入来自基础模型公司——客户集中度极高。",
+      "【分析】估值按软件公司给，现金流结构却接近'顶级猎头'。"
+     ],
+     "conn": [{"to": "business-traps", "label": "口径案例"}, {"to": "rl-environment", "label": "环境业务"}]},
+
+    {"id": "humanlaya", "name": "Humanlaya / 原壤智能", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "B. 数据、标注与专家数据",
+     "summary": "中国专家数据 + 评测实验室（TalentsAI 10 万+ 专家、One-Million Bench、BiomniBench）。与 UniPat：最直接的中国竞争对手，路线高度重合。",
+     "points": [
+      "2026-09 数亿元 Pre-A，鼎晖领投、红杉等跟投。",
+      "$OneMillion-Bench 给每题标注经济价值，总值超 100 万美元；最强系统通过率 43.5%。",
+      "品牌叙事：'给 AI 定价的人'。"
+     ],
+     "conn": [{"to": "benchmark-service", "label": "卖标准"}, {"to": "unipat-profile", "label": "直接竞争"}]},
+
+    {"id": "bencher-ai", "name": "Bencher AI", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "B. 数据、标注与专家数据",
+     "summary": "全栈评测 + 高质量数据平台，'The benchmark is human.'。与 UniPat：相邻竞争者/间接参照；无已证实股权或业务关系。",
+     "points": [
+      "小红书招募 PCB 评审专家 500 元/case、生活视频 100–300 元/份（用户提供截图，2026）。",
+      "与 UniPat 均在北京、均做评测/专家数据，但没有公开证据表明两者存在股权、母子或合作关系。",
+      "【提醒】截图中的传播数据不视为公司级经营指标。"
+     ],
+     "conn": [{"to": "expert-data", "label": "劳动定价参照"}]},
+
+    {"id": "harbor", "name": "Harbor", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "C. Agent、Coding 与评测基础设施",
+     "summary": "开源 Agent 评测框架（Terminal-Bench 官方 harness、adapter parity）。与 UniPat：潜在合作/标准竞争；EvoCode-Bench 已使用 Harbor 多轮基础设施。",
+     "points": [
+      "2026-09 论文覆盖 8 模型/54 基准，125+ 作者。",
+      "Harbor-Index 82 任务无模型超过 30% 通过率。",
+      "开源 Apache-2.0；品牌叙事：'开放的 Agent 评测底座'。"
+     ],
+     "conn": [{"to": "agent-harness", "label": "标准化适配"}, {"to": "evocode-bench", "label": "被 UniPat 使用"}]},
+
+    {"id": "prime-intellect", "name": "Prime Intellect", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "C. Agent、Coding 与评测基础设施",
+     "summary": "开放 RL 环境 Hub（2500+ 环境）+ GPU——'RL 环境的 HuggingFace'。与 UniPat：潜在合作/间接竞争；Env Hub 是环境分发渠道候选。"},
+
+    {"id": "e2b-browserbase", "name": "E2B / Browserbase", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "C. Agent、Coding 与评测基础设施",
+     "summary": "代码执行沙箱（E2B）与浏览器自动化基础设施（Browserbase + Stagehand）。与 UniPat：上下游——提供基准所需的运行环境。"},
+
+    {"id": "eval-tools", "name": "LangSmith / Braintrust", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "C. Agent、Coding 与评测基础设施",
+     "summary": "LLM 可观测与评测工具层（Tracing + 离线 eval + 在线监控）。与 UniPat：间接竞争（评测工具层）。"},
+
+    {"id": "cognition", "name": "Cognition", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "C. Agent、Coding 与评测基础设施",
+     "summary": "Coding Agent（Devin、Windsurf）。与 UniPat：上下游/潜在合作——是被评测的 Agent 提供方。"},
+
+    {"id": "futurehouse", "name": "FutureHouse", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "D. AI for Science",
+     "summary": "非营利科研自动化机构（Robin、PaperQA2、Aviary）。Robin 发表于 Nature（2026-05）。与 UniPat：间接参照/潜在合作。"},
+
+    {"id": "edison", "name": "Edison Scientific", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "D. AI for Science",
+     "summary": "AI 科学家商业化：Kosmos 12–48 小时完成博士级研究；7000 万美元种子轮、估值 2.5 亿美元；与 Incyte 合作。科研 Agent 能力对标的间接竞争。"},
+
+    {"id": "lila", "name": "Lila Sciences", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "D. AI for Science",
+     "summary": "自建湿实验室的科学超级智能：累计约 5.5 亿美元；三个月 2,942 个催化剂实验收敛到 6 个家族。与 UniPat 对照：后者走'预测 + 评测'轻资产路线，不掌握湿实验验证权。"},
+
+    {"id": "sakana", "name": "Sakana AI", "type": "company", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "D. AI for Science",
+     "summary": "自动化科研 Agent（AI Scientist v2）：端到端论文生成，累计融资约 4.12 亿美元。与 UniPat 对照：Sakana 测生成，PaperBenchX 测复现。"},
+
+    {"id": "brand-narratives", "name": "四类品牌叙事", "type": "pr", "region": "companies", "doc": "03_Company_Landscape.md", "docAnchor": "F. 品牌叙事观察",
+     "summary": "行业玩家的叙事可归纳为四类：卖水人（Scale、Mercor）、工匠（Surge、Bencher）、标准（Harbor、OpenCompass、UniPat）、科学（FutureHouse、Lila、UniPat SPU）。",
+     "points": [
+      "【推论】UniPat 目前在'工匠'与'标准'之间摇摆：一边强调专家 rubric，一边强调判卷权。",
+      "若不能把'中立性治理'讲清楚，标准叙事会被投资人身份反噬。"
+     ],
+     "conn": [{"to": "pr-topics", "label": "叙事升级"}, {"to": "risk-conflict", "label": "叙事风险"}]},
+
+    {"id": "value-ladder", "name": "价值梯度", "type": "chain", "region": "business", "doc": "04_Business_Models.md", "docAnchor": "五、结论",
+     "summary": "产业价值梯度五层：卖工时（低毛利易替代）→ 卖专家判断（供给受限）→ 卖可验证环境（复用率决定）→ 卖标准与判卷权（可反复收租）→ 卖持续反馈闭环（平台化、最强议价）。",
+     "points": [
+      "【推论】UniPat 若要支撑估值叙事，需要从第四层走向第五层——证明'评测 → 数据 → RL → 再评测'闭环能被客户持续付费调用。",
+      "市场结构高度集中：Scale、Surge、Mercor、Handshake 四家拿走行业超四分之三收入；28 家创业公司合计年收入约 85 亿美元、总估值近 1000 亿。"
+     ],
+     "conn": [{"to": "unipat-loop", "label": "UniPat 位置"}, {"to": "benchmark-service", "label": "第四层"}, {"to": "chain5", "label": "商业化链"}]},
+
+    {"id": "business-models", "name": "十类商业模式", "type": "business", "region": "business", "doc": "04_Business_Models.md", "docAnchor": "一、十类商业模式总览",
+     "summary": "数据采购、Expert Data、Synthetic Data、Benchmark-as-a-Service、Evaluation Platform、RL Environment、Model Training、Agent Evaluation、Enterprise AI、AI for Science 的付费方与壁垒总表。",
+     "points": [
+      "平台潜力最高：Benchmark-as-a-Service、Evaluation Platform、RL Environment、Agent Evaluation。",
+      "商品化风险最高：通用数据采购与标注（规模效应差、人力密集）。",
+      "Expert Data：60–70% 转付专家（Mercor 口径），毛利结构接近猎头而非软件。"
+     ],
+     "conn": [{"to": "value-ladder", "label": "分层"}, {"to": "five-indicators", "label": "估值方法"}]},
+
+    {"id": "expert-data-econ", "name": "Expert Data 经济学", "type": "business", "region": "business", "doc": "04_Business_Models.md", "docAnchor": "2.1 Expert Data",
+     "summary": "看起来是软件，算起来是猎头：Mercor 估值 200 亿按软件公司给，现金流结构 60–70% 转付专家。",
+     "points": [
+      "Surge AI 走相反路线：10 亿美元收入、110 人、零融资、盈利，只服务 5 家实验室。",
+      "【分析】客户切换成本只有一个决定——Scale AI 已演示过客户流失。",
+      "中立性与客户集中度是估值能否维持的两个核心变量。"
+     ],
+     "conn": [{"to": "mercor", "label": "案例"}, {"to": "surge-ai", "label": "案例"}]},
+
+    {"id": "benchmark-service", "name": "Benchmark-as-a-Service", "type": "business", "region": "business", "doc": "04_Business_Models.md", "docAnchor": "2.3 从卖数据到卖标准",
+     "summary": "从卖数据到卖标准的价值跃迁：卖数据是交付一次性资产，卖标准是定义'什么叫完成'，被采用后可反复收租。",
+     "points": [
+      "判卷权 = 任务定义权 + 评分标准权 + 反馈数据权。",
+      "Humanlaya $OneMillion-Bench 给每题标注经济价值：最强系统通过率 43.5% 对应约 48.4 万美元经济价值，token 成本仅约 100 美元。",
+      "商品化风险最低，但需要公信力与中立性支撑。"
+     ],
+     "conn": [{"to": "humanlaya", "label": "案例"}, {"to": "value-ladder", "label": "第四层"}]},
+
+    {"id": "rl-env-econ", "name": "RL Environment 经济学", "type": "business", "region": "business", "doc": "04_Business_Models.md", "docAnchor": "2.4 RL 环境",
+     "summary": "最像软件的生意，也最容易被招安：标准环境几百到两千美元/任务，复刻整家公司约 30 万美元。",
+     "points": [
+      "核心指标是复用率：一个环境卖给几个客户、用在几个训练阶段。",
+      "The Information 报道 Anthropic 内部讨论一年投入 10 亿美元以上。",
+      "风险是实验室自建并最终'招安'最好的施工队。"
+     ],
+     "conn": [{"to": "rl-environment", "label": "技术层"}, {"to": "prime-intellect", "label": "分发渠道"}]},
+
+    {"id": "ai4s-econ", "name": "AI for Science 经济学", "type": "business", "region": "business", "doc": "04_Business_Models.md", "docAnchor": "2.5 AI for Science",
+     "summary": "高价值、长周期：Edison 种子轮估值 2.5 亿美元；Lila 累计约 5.5 亿美元自建湿实验室。壁垒是实验闭环而非模型分数。"},
+
+    {"id": "business-traps", "name": "五个口径陷阱", "type": "question", "region": "business", "doc": "04_Business_Models.md", "docAnchor": "三、五个必须辨析的口径陷阱",
+     "summary": "融资金额 ≠ 收入；客户订单 ≠ 已确认收入；Benchmark 分数 ≠ 真实商业能力；合作伙伴 ≠ 付费客户；技术展示 ≠ 规模化部署。",
+     "points": [
+      "UniPat 的 3 亿美元是融资传闻不是收入；Arena 的'年入 6.7 亿'曾被误安到 UniPat 头上。",
+      "SaaS-Bench 最高 Resolved 仅 31.1%、PaperBenchX 完整复现 13.98%——分数揭示的是落差而非可用性。",
+      "Echo 官方页面示例使用已决事件，不能作为预测能力证据。"
+     ],
+     "conn": [{"to": "unipat-revenue", "label": "UniPat 口径"}, {"to": "risk-express", "label": "声誉风险"}]},
+
+    {"id": "five-indicators", "name": "估值五指标", "type": "question", "region": "business", "doc": "04_Business_Models.md", "docAnchor": "3.1 判断一家数据公司值多少钱的五个指标",
+     "summary": "净收入（非毛收入）、前五大客户占比、专家平均时薪走势、环境/数据复用率、中立性（股权与排他条款）。",
+     "points": [
+      "专家平均时薪上涨 = 往高端走；下跌 = 被商品化。",
+      "能否把模型公司以外收入做到 30%+ 是客户集中度的关键阈值。"
+     ],
+     "conn": [{"to": "expert-data-econ", "label": "应用"}]},
+
+    {"id": "unipat-revenue", "name": "UniPat 收入模式", "type": "business", "region": "business", "doc": "04_Business_Models.md", "docAnchor": "四、UniPat 的可能收入模式",
+     "summary": "已证实：订阅制（Vibe-Coding Arena）、榜单提交核验、招聘 BD 岗位。传闻需警惕：'营收破 1 亿美元'、'数据卖给腾讯/阿里/字节'均为匿名说法。",
+     "points": [
+      "后训练/评测数据出售：Bloomberg 转述称计划向研究者与企业出售；The Information 口径称和阿里合作以 RL 后训练数据为主——需公司确认。",
+      "模型 API：Echo API 称'即将推出'，未证实已商业化。",
+      "企业定制评测/环境：招聘岗位暗示，属推论。"
+     ],
+     "conn": [{"to": "commercialization", "label": "商业化证据"}, {"to": "business-traps", "label": "口径陷阱"}]},
+
+    {"id": "chain1", "name": "Chain 1 · 数据需求链", "type": "chain", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "Chain 1",
+     "summary": "Scaling → 高质量数据稀缺 → Expert / Synthetic Data → 数据质量和验证体系。",
+     "points": [
+      "最有价值环节：验证体系（谁能证明数据让模型涨点）；最易商品化：通用语料与标准化标注。",
+      "UniPat 位置：【分析】处在链条末端'验证体系'，rubric 同时服务评测与训练是议价点；但专家供给规模 Unknown。"
+     ],
+     "conn": [{"to": "expert-data", "label": "核心资产"}, {"to": "data-quality", "label": "验证体系"}]},
+
+    {"id": "chain2", "name": "Chain 2 · 执行链", "type": "chain", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "Chain 2",
+     "summary": "LLM → Tool Calling → Agent → Environment → Long-horizon Tasks → Agent Evaluation。",
+     "points": [
+      "最有价值环节：Environment（考场即健身房）；最易商品化：通用 tool calling 框架。",
+      "UniPat 位置：【分析】SaaS-Bench、EvoCode-Bench、ClawBench 正在这条链上；环境资产能否对外交付 Unknown。"
+     ],
+     "conn": [{"to": "saas-bench", "label": "UniPat 位置"}, {"to": "rl-environment", "label": "核心资产"}]},
+
+    {"id": "chain3", "name": "Chain 3 · 训练评测链", "type": "chain", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "Chain 3",
+     "summary": "Training → Evaluation → Failure Analysis → Data Curation → RL → Model Improvement。评测产生的失败轨迹变成训练信号，评测方自然变成数据供应方。",
+     "points": [
+      "最有价值环节：失败轨迹 + rubric（反馈层）；最易商品化：一次性榜单分数。",
+      "UniPat 位置：【分析】这是其核心叙事，也是独立性争议点——同一家公司出题、判卷、卖补考资料。"
+     ],
+     "conn": [{"to": "unipat-loop", "label": "UniPat 核心"}, {"to": "risk-conflict", "label": "争议点"}]},
+
+    {"id": "chain4", "name": "Chain 4 · 科研发现链", "type": "chain", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "Chain 4",
+     "summary": "Scientific Data → Research Agent → Hypothesis → Experiment → Verification → Discovery。",
+     "points": [
+      "最有价值环节：Verification（湿实验验证）；最易商品化：文献检索、综述生成。",
+      "UniPat 位置：【分析】走'预测 + 复现评测'路线（SPU、PaperBenchX），轻资产可规模化，但不掌握最终验证权。"
+     ],
+     "conn": [{"to": "spu", "label": "UniPat 位置"}, {"to": "lila", "label": "对照路线"}]},
+
+    {"id": "chain5", "name": "Chain 5 · 商业化链", "type": "chain", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "Chain 5",
+     "summary": "技术能力 → 产品化 → 企业工作流 → 客户付费 → 数据回流 → 产品迭代。",
+     "points": [
+      "最有价值环节：企业工作流嵌入；最易商品化：公开榜单与开源数据集。",
+      "UniPat 位置：【分析】目前偏'技术能力 → 产品化'，工作流嵌入与付费证据不足；招聘 BD 岗位暗示正在补课。"
+     ],
+     "conn": [{"to": "unipat-revenue", "label": "收入证据"}, {"to": "value-ladder", "label": "价值梯度"}]},
+
+    {"id": "q-stronger-models", "name": "模型越强，数据需求越高？", "type": "question", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "1. 为什么模型能力越强",
+     "summary": "【分析】四个原因：简单任务已被解决，只剩答案不在互联网的前沿难题；模型越强越能从高质量反馈中获益；Agent 任务链条变长需要环境；评测从'答对'变成'办成'。"},
+
+    {"id": "q-static-death", "name": "静态基准为何失效？", "type": "question", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "2. 为什么静态 Benchmark",
+     "summary": "最强模型正确率超 90% 的基准基本失效（业界经验），叠加数据污染、针对榜单优化、harness 差异。BabyVision 榜首 7 个月从 49.7% 到 91.3% 即为实例。"},
+
+    {"id": "q-real-env", "name": "Agent 评测为何要真实环境？", "type": "question", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "3. 为什么 Agent 评测",
+     "summary": "真实工作包含跨系统状态一致性、异常恢复、业务约束与可验收工件。SaaS-Bench 把 23 个开源 SaaS 装进 Docker，最高 Resolved Score 仅 31.1%——'会点按钮'与'能干活'是两回事。"},
+
+    {"id": "q-synthetic-replace", "name": "Synthetic 能替代多少 Expert Data？", "type": "question", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "4. Synthetic Data 会替代多少",
+     "summary": "可替代：标准化、可验证、覆盖长尾的任务。不可替代：前沿判断、科学品味、因果直觉。【推论】具体替代比例 Unknown，行业争议未决。"},
+
+    {"id": "q-extension", "name": "数据公司会延伸做模型吗？", "type": "question", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "5. 数据公司是否会向模型研发",
+     "summary": "【事实】Scale 转向政企总包；UniPat 自训三个小模型；Mercor 收购 Deeptune。延伸方向一致：向价值链更深、毛利更高处迁移。风险是中立性受损。"},
+
+    {"id": "q-governance", "name": "评测公司如何自证公信力？", "type": "question", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "6. 评测公司如何解决自身的利益冲突",
+     "summary": "可能的治理机制：披露投资/采购关系、分拆商业评测与公开基准、验证器开源与判官审计、第三方复现、多利益方标准委员会。",
+     "points": [
+      "【推论】UniPat 若把'中立性治理'做成产品特性，反而能把最大风险转成品牌资产——这是 PR 战略的核心切入点。"
+     ],
+     "conn": [{"to": "risk-conflict", "label": "P0 风险"}, {"to": "pr-topics", "label": "议题 2"}]},
+
+    {"id": "comp-dims", "name": "十大竞争维度", "type": "question", "region": "competition", "doc": "05_Industry_Competition.md", "docAnchor": "一、十大核心竞争维度",
+     "summary": "数据质量稀缺性、专家供给、生产成本、评测可靠性、基准难度真实性、环境复杂度、RL 效率、任务完成率、工作流嵌入、第三方生态——每个维度都有可度量指标。",
+     "points": [
+      "【事实】截至 2026-10-22，UniPat 可核到的第三方采用仅 Qwen3.5 模型卡引用 BabyVision。",
+      "【分析】第三方引用证据有限是 UniPat'标准话语权'叙事的最大短板。"
+     ],
+     "conn": [{"to": "q-governance", "label": "公信力维度"}]},
+
+    {"id": "unipat-profile", "name": "UniPat 公司画像", "type": "company", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "一、公司定位与历史",
+     "summary": "UniPat AI（Universe of Patterns），2025 年末成立。使命：Valuable knowledge assembled into real-world intelligence。创始人李宽（前通义实习、WebSailor 一作），CTO 陈亮（北大计算语言学博士、前 Qwen/Moonshot）。",
+     "points": [
+      "定位：不造基础模型，为模型提供训练数据、评测标准与真实场景环境。",
+      "总部口径冲突：投中网称上海注册；Fellows 海报与小红书属地指向北京中关村；工商名称'模式星河（北京）科技有限公司'为媒体转述，未见登记原文。",
+      "招聘页列 15 个岗位方向；团队规模 Unknown。",
+      "融资：传闻/报道 3 亿美元、投前估值 25 亿美元，阿里领投、腾讯与红杉中国参与——多层口径，不可写成确定事实。"
+     ],
+     "conn": [{"to": "unipat-loop", "label": "核心方法"}, {"to": "commercialization", "label": "商业化"}, {"to": "qwen", "label": "三重身份"}],
+     "src": [{"l": "投中网 2026-11-06", "u": "https://www.chinaventure.com.cn/news/80-20261106-393945.html"}, {"l": "xiaopingfeng 档案", "u": "https://xiaopingfeng.com/graph/neolab/unipat-ai.html"}]},
+
+    {"id": "unipat-timeline", "name": "2026 时间线", "type": "company", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "1.3 重要节点时间线",
+     "summary": "2025-11 GitHub 组织创建 → 2026-01 BabyVision 与 xbench 联合发布 → 03 UniScientist/Echo → 05 ExpertEval → 07 UniMath/Vibe-Coding Arena → 09 Bloomberg 融资报道 → 10 PaperBenchX/NeurIPS 接收/Fellows → 11 SPU 发布 → 12 参展 NeurIPS 悉尼 Booth 38。",
+     "points": [
+      "一年内 14 篇博客、18 项技术产出——发布节奏是声量的主要驱动。",
+      "NeurIPS 2026 参展信息来自用户截图 + 官方日程交叉验证；三篇论文的接收轨道 Unknown。"
+     ],
+     "conn": [{"to": "unipat-profile", "label": "公司史"}]},
+
+    {"id": "unipat-loop", "name": "UniPat 核心方法论", "type": "chain", "region": "unipat", "doc": "00_Executive_Summary.md", "docAnchor": "二、五分钟讲清楚 UniPat",
+     "summary": "'可验证环境 + 专家 rubric'：同一套资产既能做公开榜单（建立标准话语权），又能做后训练数据（产生收入）。这是资本看重它的地方，也是独立性会被追问的地方。",
+     "points": [
+      "评测找弱点 → 数据补弱点 → 再评测：数据线与评测线共享同一套 rubric，构成商业闭环。",
+      "【分析】不是纯评测公司，而是'评测基准 + 专家数据 + 自训小模型'的复合体。",
+      "【分析】这正是 Chain 3 的企业化实现，也是利益冲突争议的结构性来源。"
+     ],
+     "conn": [{"to": "rubric-reward", "label": "技术根基"}, {"to": "chain3", "label": "产业位置"}, {"to": "risk-conflict", "label": "风险面"}]},
+
+    {"id": "unipat-position", "name": "UniPat 产业链定位", "type": "chain", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "二、UniPat 在产业链中的定位图",
+     "summary": "上游：专家网络 + Qwen 基座 + 环境工具（Harbor/E2B/Browserbase）；核心：数据/评测/环境/小模型/预测五条线；下游：模型实验室（被评测+潜在客户）、企业（金融/医疗/法律）、科研机构（Fellows）。",
+     "points": [
+      "核心闭环内的双向箭头（评测 → 失败轨迹 → 数据）是商业逻辑。",
+      "上游 BASE 到下游 LABS 的虚线（阿里同时是资金方、基座方与被评测方）是 PR 风险。",
+      "模型实验室付款状态：传闻/未证实。"
+     ],
+     "conn": [{"to": "unipat-loop", "label": "闭环"}, {"to": "qwen", "label": "特殊关系"}]},
+
+    {"id": "saas-bench", "name": "SaaS-Bench", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.1 SaaS-Bench",
+     "summary": "把 23 个开源 SaaS 装进 Docker 的真实办公评测：106 任务、6 大领域、双指标 Checkpoint Score / Resolved Score。",
+     "points": [
+      "【事实】最高 CS 78.3%（Pine Computer），最高 RS 31.1%（Opus 5 / Claude Code）；同模型换 harness RS 从 17.9% → 29.2%。",
+      "局限：开源 SaaS 不等于企业真实部署；曾出现时区敏感验证器误判（issue #16，当天关闭）；PR #11 加固农业任务验证器。",
+      "可能客户：模型实验室、企业采购方、SaaS 厂商。",
+      "来源：博客 + 榜单 + arXiv:2605.15777 + GitHub。"
+     ],
+     "conn": [{"to": "computer-use", "label": "评测对象"}, {"to": "agent-evaluation", "label": "方法创新"}, {"to": "github-issues", "label": "社区摩擦"}],
+     "src": [{"l": "SaaS-Bench 博客", "u": "https://unipat.ai/blog/SaaS-Bench"}, {"l": "arXiv:2605.15777", "u": "https://arxiv.org/abs/2605.15777"}, {"l": "GitHub", "u": "https://github.com/UniPat-AI/SaaS-Bench"}]},
+
+    {"id": "evocode-bench", "name": "EvoCode-Bench", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.2 EvoCode-Bench",
+     "summary": "多轮编程评测：26 个有状态任务、227 轮，同一 workspace 中需求变化、累积、冲突；发布 Harbor 多轮基础设施。",
+     "points": [
+      "【事实】13 个 Agent；SR（单轮）比 MT@4（多轮）高 22–40 分；最高 SR 78.9 的 Agent 持续执行仅排第三。",
+      "第 5 轮整体通过率降到第 1 轮一半以下——单轮通过率高估迭代开发能力。",
+      "局限：任务数 26 样本有限；需求变更由可观察行为陈述。"
+     ],
+     "conn": [{"to": "coding-agent", "label": "评测对象"}, {"to": "harbor", "label": "基础设施"}],
+     "src": [{"l": "arXiv:2605.24110", "u": "https://arxiv.org/abs/2605.24110"}]},
+
+    {"id": "papabenchx", "name": "PaperBenchX", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.3 PaperBenchX",
+     "summary": "科研复现评测：93 任务、12 研究区、3,168 条 rubric；三阶段（Modeling/Execution/Validation）+ clean replay；81 题隐藏。",
+     "points": [
+      "【事实】最强 GPT-6-Astra (Codex) 完整复现 13/93（13.98%），Partial 59.08%；71 题从未被完整复现。",
+      "明确指出'命令成功 ≠ 科学正确'；验证阶段中位分仅 40.0%。",
+      "局限：复现 ≠ 发现；判官 GPT-5.6-Sol 与榜首模型同厂商，页面未讨论偏差。"
+     ],
+     "conn": [{"to": "scientific-benchmark", "label": "技术层"}, {"to": "q-governance", "label": "判官披露"}],
+     "src": [{"l": "PaperBenchX 博客", "u": "https://unipat.ai/blog/PaperBenchX"}, {"l": "GitHub", "u": "https://github.com/UniPat-AI/PaperBenchX"}]},
+
+    {"id": "uniscientist", "name": "UniScientist", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.4 UniScientist",
+     "summary": "科研智能模型与数据：Evolving Polymathic Synthesis——LLM 当跨学科出题者、人类专家当验证者。约 4,700 研究级样本、50+ 学科、每题 20+ 可验证 rubric。",
+     "points": [
+      "UniScientist-30B-A3B（基座 Qwen3-30B-A3B-Thinking，约 1,200 H200 GPU 小时）在 FrontierScience-Research 得 28.3（公司自述对比）。",
+      "局限：测试集、rubric、判官均为自有，无第三方复现；HF 累计下载量仅 75 次（截至 2026-09-20）。",
+      "从'答案监督'到'rubric 监督'的方法创新。"
+     ],
+     "conn": [{"to": "scientific-intelligence", "label": "能力层"}, {"to": "rubric-reward", "label": "方法"}],
+     "src": [{"l": "UniScientist 博客", "u": "https://unipat.ai/blog/UniScientist"}, {"l": "Hugging Face", "u": "https://huggingface.co/UnipatAI/UniScientist-30B-A3B"}]},
+
+    {"id": "echo", "name": "Echo / EchoZ-1.0", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.5 Echo / EchoZ-1.0",
+     "summary": "预测智能：Train-on-Future 端到端训练；动态 Elo 榜；AI-native 预测 API。把'未来'变成可自动验证的训练数据。",
+     "points": [
+      "【事实】2026-03-27 快照 EchoZ-1.0 Elo 1034.2 vs Gemini-3.1-Pro 1032.2（公司口径）。",
+      "局限：无论文、无权重；未写置信区间、对战样本数与基座；页面 API 示例使用已决事件。",
+      "可能客户：金融、政治、体育预测场景（推测）。"
+     ],
+     "conn": [{"to": "prediction-intelligence", "label": "概念层"}, {"to": "business-traps", "label": "口径提醒"}],
+     "src": [{"l": "Echo 博客", "u": "https://unipat.ai/blog/Echo"}, {"l": "榜单", "u": "https://echo.unipat.ai/"}]},
+
+    {"id": "experteval", "name": "ExpertEval", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.6 其他公开项目速览",
+     "summary": "高风险专业判断评测：医学/金融/法律 3,213 案例、207 场景、平均 21.83 条 rubric/例、Critical Negatives 扣分。",
+     "points": [
+      "【事实】SFT 后 54.76% → 66.22%（公司口径）。",
+      "局限：留出集与训练集同分布；无第三方复现。",
+      "与用户提供的业务重点（金融/法律/医疗）直接对应。"
+     ],
+     "conn": [{"to": "expert-data", "label": "数据资产"}, {"to": "rubric-reward", "label": "rubric 双重身份"}],
+     "src": [{"l": "ExpertEval 博客", "u": "https://unipat.ai/blog/ExpertEval"}]},
+
+    {"id": "babyvision", "name": "BabyVision", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.6 其他公开项目速览",
+     "summary": "纯视觉推理基准：388 题、22 子任务，剥离语言先验；与红杉 xbench 联合发布。Gemini3-Pro 49.7 vs 成人 94.1（发布时）。",
+     "points": [
+      "【事实】榜首 7 个月升至 91.3%——基准保质期的教科书案例。",
+      "Qwen3.5 模型卡引用 BabyVision：UniPat 唯一核到的第三方采用。",
+      "局限：人类基线仅 16 名成人；训练样本未开放（issue #1）。"
+     ],
+     "conn": [{"to": "static-benchmark", "label": "保质期案例"}, {"to": "qwen", "label": "第三方采用"}],
+     "src": [{"l": "BabyVision 博客", "u": "https://unipat.ai/blog/BabyVision"}, {"l": "arXiv:2601.06521", "u": "https://arxiv.org/abs/2601.06521"}]},
+
+    {"id": "spu", "name": "SPU 科学预测宇宙", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.6 其他公开项目速览",
+     "summary": "Agent 能否预测真实湿实验结果：116 任务、4,207 湿实验、85 篇 Nature 系列论文；最高 task-adjusted 0.478。",
+     "points": [
+      "【事实】推理拉满使运行时间涨 4.8 倍、成本涨 5.3 倍，得分几乎不变——科研判断 ≠ 算力。",
+      "局限：私有集仅 16 题；公开集选题参考 GPT 试跑分数；每任务一次运行。",
+      "领先模型的差别在'选对物理量、在 commonsense 失效时找到真正机制'。"
+     ],
+     "conn": [{"to": "scientific-intelligence", "label": "能力层"}, {"to": "eval-reliability", "label": "可靠性证据"}],
+     "src": [{"l": "SPU 博客", "u": "https://unipat.ai/blog/SciencePredictionUniverse"}, {"l": "榜单", "u": "https://spu.unipat.ai/#/home"}]},
+
+    {"id": "unimath", "name": "UniMath", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.6 其他公开项目速览",
+     "summary": "数学证明自进化模型：UniMath-35B-A3B（基座 Qwen3.6）；IMO 2025 35/42、USAMO 2026 36/42（公司口径）。",
+     "points": [
+      "评分由 3 个模型判官 + 人类复核，非竞赛官方；页面年份口径不一致。"
+     ],
+     "conn": [{"to": "qwen", "label": "基座"}]},
+
+    {"id": "other-products", "name": "其他公开项目", "type": "product", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "3.6 其他公开项目速览",
+     "summary": "SWE-Vision（视觉失败是'处理出错'）、ScienceVision（科学 3D 理解）、UniSwarm（研究 Agent 群体协同）、Vibe-Coding Arena（人在环过程分、订阅制）、Terminal-X/RoadmapBench（115 任务版本升级）、Monthly-SWEBench（每月约 100 题）、ClawBench（真实网站 Agent，外部团队归属 Unknown）、Fellows 计划。",
+     "points": [
+      "RoadmapBench：最强 Claude-Opus-4.7 仅 39.1%。",
+      "UniSwarm-35B-A3B：HF 组织下未查到该权重——Unknown。",
+      "Fellows：海报称未来一年投入一亿元、每位 Fellow 50 万元 API 额度；资金来源、名额、IP 条款均 Unknown。"
+     ],
+     "conn": [{"to": "unipat-profile", "label": "产品线"}]},
+
+    {"id": "commercialization", "name": "商业化证据分层", "type": "business", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "四、商业化现状",
+     "summary": "已证实：订阅制产品（Vibe-Coding Arena）、榜单可提交、招聘 BD 岗位、xbench 联合发布、NeurIPS 参展。传闻隔离：3 亿美元融资为多口径、'营收破 1 亿'、'数据卖给 BAT' 均未证实。",
+     "points": [
+      "融资三种口径：Bloomberg 拟议 → 投中网'已完成' → 独立档案'未核到交割'。研究表述统一为'交易处于传闻/拟议/被报道为完成的不同口径中'。",
+      "用户提供背景对照：红杉投资（部分证实：老股东 + xbench 联合发布）；估值独角兽（媒体口径）；类 Scale/Surge（分析：更接近'Surge 专家数据 + Humanlaya 评测先行 + 自训小模型'复合体）。",
+      "金融/法律/医疗重点：ExpertEval 明确覆盖三领域——已证实。"
+     ],
+     "conn": [{"to": "unipat-revenue", "label": "收入模式"}, {"to": "business-traps", "label": "口径陷阱"}, {"to": "evidence-tiers", "label": "分级方法"}]},
+
+    {"id": "unknown-list", "name": "Unknown 清单", "type": "question", "region": "unipat", "doc": "06_UniPat_Company_Deep_Dive.md", "docAnchor": "六、Unknown 清单",
+     "summary": "工商登记原文、融资是否交割、员工数/营收/客户名单、与阿里是否存在采购协议、BabyVision 分数核验机制、ClawBench 归属、UniSwarm 权重位置、Fellows 条款、NeurIPS 接收轨道——公开资料不足，不做编造。",
+     "points": [
+      "这 9 项是本研究明确标记的信息缺口，任何一项被证实都可能改变结论。",
+      "建议每月定期复核。"
+     ],
+     "conn": [{"to": "unipat-profile", "label": "公司层"}, {"to": "commercialization", "label": "商业层"}]},
+
+    {"id": "opinion-overview", "name": "舆情总览", "type": "pr", "region": "pr", "doc": "07_Public_Opinion_Monitoring.md", "docAnchor": "一、总体结论",
+     "summary": "近 12 个月声量由技术发布驱动（14 篇博客），可核实负面信号集中在 GitHub 的复现/数据开放追问，属正常开源社区摩擦。结构'三高一低'：技术媒体转载高、投资叙事高、技术讨论高；大众认知低。",
+     "points": [
+      "官方 X 关注者约 816 人（2026-10-22）；小红书置顶帖阅读 2765、赞 64——传播规模有限。",
+      "【分析】对 PR 的含义：优先做技术与标准圈的信任建设，而不是泛大众曝光。",
+      "没有检索到可核实的消费者权益纠纷、法律诉讼或监管处罚。"
+     ],
+     "conn": [{"to": "evidence-tiers", "label": "分级方法"}, {"to": "pr-topics", "label": "战略含义"}]},
+
+    {"id": "evidence-tiers", "name": "ABCD 证据分级", "type": "question", "region": "pr", "doc": "07_Public_Opinion_Monitoring.md", "docAnchor": "严格分级原则",
+     "summary": "A 已证实事件（一手来源可核）；B 有来源的外部质疑；C 行业结构性风险；D 研究者推测。禁止将 B/C/D 写成 A。",
+     "points": [
+      "本次检索：A 类 12+ 条、B 类 8 条、C 类 4 条、D 类 3 条。",
+      "社区讨论（Reddit/HN/X）只用于发现问题，不作为事实依据。"
+     ],
+     "conn": [{"to": "github-issues", "label": "A+B 实例"}, {"to": "risk-map", "label": "风险评估输入"}]},
+
+    {"id": "github-issues", "name": "GitHub 社区摩擦", "type": "pr", "region": "pr", "doc": "07_Public_Opinion_Monitoring.md", "docAnchor": "3.1 GitHub 技术追问",
+     "summary": "7 个复现/数据开放追问：BabyVision #1 训练数据许可、#3 判分客观性、#5 人类测试原始数据（仍 open）、#8 复现方法（无回复）；UniScientist #1 复现失败（已关闭）；SaaS-Bench PR #11 验证器加固、#16 时区误判（当天修复）。",
+     "points": [
+      "【事实】issue 存在是 A 类；质疑内容是 B 类；PR #11 主动修补属正面信号。",
+      "未解决问题：BabyVision 人类测试原始数据、带/不带工具分数复现方法。"
+     ],
+     "conn": [{"to": "risk-credibility", "label": "风险 1"}, {"to": "pr-community", "label": "转化为资产"}]},
+
+    {"id": "risk-map", "name": "九类声誉风险", "type": "risk", "region": "pr", "doc": "08_Reputation_Risk_Map.md", "docAnchor": "一、风险总览矩阵",
+     "summary": "Benchmark 公信力、数据版权、隐私合规、专家劳动伦理、合成数据可靠性、利益冲突（P0）、榜单与真实能力差异、商业信息口径、过度承诺。每项含触发条件、传播路径与应对预案。",
+     "points": [
+      "优先级：P0 利益冲突披露（即刻）→ P1 公信力治理 + 商业口径库（季度内）→ P2 场景化验收 + 发布规范（半年内）→ P3 持续监控。",
+      "【分析】P0 之所以优先：它同时影响客户信任、国际学术认可与融资叙事，且可通过披露与治理低成本缓解。",
+      "评估的是可能发生的风险场景，不是 UniPat 已发生的问题。"
+     ],
+     "conn": [{"to": "risk-conflict", "label": "P0 详情"}, {"to": "risk-credibility", "label": "P1 详情"}, {"to": "pr-response", "label": "响应流程"}]},
+
+    {"id": "risk-conflict", "name": "P0 · 利益冲突", "type": "risk", "region": "pr", "doc": "08_Reputation_Risk_Map.md", "docAnchor": "风险 6",
+     "summary": "阿里既是传闻中的投资方、Qwen 基座提供方，又是被评测对象，而榜单页未见披露。可能性中高、影响高。这是行业结构性问题，不是已证实的不当行为。",
+     "points": [
+      "证据边界：投资关系为媒体转述；榜单与基座关系可核；'偏差'是推论——没有证据表明 UniPat 人为调整分数。",
+      "预防措施：榜单页增加利益关系披露栏；公开与商业评测治理隔离；判官与榜首同厂商时主动披露并做敏感性分析。",
+      "事后沟通：先披露、再解释、后改进；用制度而非声明回应。最忌讳沉默或空口保证。",
+      "Scale AI / Meta 先例易被国际社区类比。"
+     ],
+     "conn": [{"to": "qwen", "label": "结构性来源"}, {"to": "q-governance", "label": "治理机制"}, {"to": "pr-topics", "label": "转化为议题"}]},
+
+    {"id": "risk-credibility", "name": "P1 · Benchmark 公信力", "type": "risk", "region": "pr", "doc": "08_Reputation_Risk_Map.md", "docAnchor": "风险 1",
+     "summary": "触发条件：验证器误判被放大、复现失败无最终数字、人类基线原始数据未公开、判官与榜首同厂商。传播路径：GitHub → 技术社区 → 科技媒体。",
+     "points": [
+      "预防：基准治理白皮书、公开验证器与判官选择理由、erratum 勘误页、分数快照日期。",
+      "事后沟通：承认具体问题 → 公布影响范围 → 给出时间表 → 第三方复核邀请。不要先辩解'不影响整体结论'。"
+     ],
+     "conn": [{"to": "github-issues", "label": "实例"}, {"to": "papabenchx", "label": "判官案例"}]},
+
+    {"id": "risk-express", "name": "P1 · 商业信息口径", "type": "risk", "region": "pr", "doc": "08_Reputation_Risk_Map.md", "docAnchor": "风险 8",
+     "summary": "媒体把'拟领投'写成'已获得'、把 Arena 收入误安到 UniPat、匿名营收传闻扩散。预防：建立对外口径库（已披露/媒体转述/传闻三档）；融资若交割统一公告。",
+     "points": [
+      "事后沟通：用一句话给出准确状态，不展开细节、不追责媒体。"
+     ],
+     "conn": [{"to": "commercialization", "label": "口径事实"}, {"to": "business-traps", "label": "五个陷阱"}]},
+
+    {"id": "pr-topics", "name": "五个品牌议题", "type": "pr", "region": "pr", "doc": "09_PR_Strategy_and_Content_Ideas.md", "docAnchor": "二、5 个值得长期建设的品牌议题",
+     "summary": "可验证性作为基础设施；评测的独立性治理（最值得投入）；专家判断被重新定价；科研判断力可被测量；真实工作才是 Agent 终点。",
+     "points": [
+      "六个叙事升级方向：Research → Industry Narrative、Benchmark → Trust & Standards、Agent → Real-world Capability、AI4S → Scientific Impact、Expert Data → Human Expertise、Engineering → Research Culture。",
+      "【分析】六个方向不是六个 campaign，而是一套叙事的六个切面：UniPat 卖的不是榜单，是'把真实世界的判断变成可复用信号'的能力。"
+     ],
+     "conn": [{"to": "risk-conflict", "label": "议题 2 对冲 P0"}, {"to": "pr-content", "label": "内容落地"}]},
+
+    {"id": "pr-content", "name": "选题与栏目", "type": "pr", "region": "pr", "doc": "09_PR_Strategy_and_Content_Ideas.md", "docAnchor": "三、10 个可执行的原创内容选题",
+     "summary": "10 个选题（如《一个验证器错了 8 天》《为什么推理拉满 4.8 倍，SPU 分数几乎没动》）+ 3 个栏目（基准运维日志/真实任务观察/判断力现场），分别对应信任、能力、人。",
+     "points": [
+      "选题 1（利益关系披露）和选题 8（Fellows 条款 FAQ）需先补齐内部事实，否则不要发布。",
+      "三栏目成功指标：外部复现数、企业客户咨询量、专家社区规模。"
+     ],
+     "conn": [{"to": "pr-topics", "label": "议题支撑"}]},
+
+    {"id": "pr-community", "name": "社区传播项目", "type": "pr", "region": "pr", "doc": "09_PR_Strategy_and_Content_Ideas.md", "docAnchor": "五、3 个面向开发者与研究者的社区传播项目",
+     "summary": "Open Verifier Initiative（开放验证器，把'信我'变成'自己验'）、Reproduce-a-Thon（复现挑战，把追问转化为社区资产）、NeurIPS 2026 考场开放日（Booth 38 现场出题）。",
+     "points": [
+      "Open Verifier 需先厘清许可证（9 个仓库仅 4 个有明确 license）。",
+      "现场材料需包含利益关系披露与基准局限说明。"
+     ],
+     "conn": [{"to": "github-issues", "label": "摩擦转化"}]},
+
+    {"id": "pr-response", "name": "事件响应流程", "type": "pr", "region": "pr", "doc": "09_PR_Strategy_and_Content_Ideas.md", "docAnchor": "六、1 套技术事件声誉管理流程",
+     "summary": "信号发现 → A/B/C/D 分级 → 分路径响应（技术 2h / 法务+PR 4h / 行业说明 / 内部记录）→ 24h changelog → 7 日复盘资产化。P0 时限 4 小时。",
+     "points": [
+      "三条红线：不把 B/C/D 说成 A；不用'行业通用做法'回避具体追问；不承诺无法验证的能力。",
+      "90 天行动：0–30 天补齐内部事实 → 30–60 天治理白皮书 + 披露栏 → 60–90 天 NeurIPS 开放日 + 栏目上线。"
+     ],
+     "conn": [{"to": "risk-map", "label": "风险输入"}, {"to": "pr-content", "label": "资产化"}]}
+  ],
+  "quests": [
+    {"id": "q1", "title": "Benchmark 和 Evaluation 有什么区别？", "desc": "从标准化考卷到完整测量过程", "steps": ["benchmark", "model-evaluation", "static-benchmark", "model-as-judge", "confusing-pairs"]},
+    {"id": "q2", "title": "为什么 Agent 需要 Environment？", "desc": "从答题到办成事的距离", "steps": ["rl-environment", "computer-use", "saas-bench", "agent-evaluation", "q-real-env"]},
+    {"id": "q3", "title": "Expert Data 的壁垒究竟是什么？", "desc": "不是人数量，而是组织与复用", "steps": ["expert-data", "surge-ai", "mercor", "humanlaya", "rubric-reward"]},
+    {"id": "q4", "title": "Synthetic Data 如何验证质量？", "desc": "从分类器集成到下游消融", "steps": ["synthetic-data", "data-quality", "data-contamination", "uniscientist"]},
+    {"id": "q5", "title": "UniPat 是谁，凭什么被资本看重？", "desc": "五分钟讲清公司定位与商业逻辑", "steps": ["unipat-profile", "unipat-loop", "commercialization", "unipat-revenue", "unknown-list"]},
+    {"id": "q6", "title": "利益冲突争议是怎么回事？", "desc": "行业结构性风险 vs 已证实事件", "steps": ["risk-conflict", "qwen", "chain3", "evidence-tiers", "q-governance"]},
+    {"id": "q7", "title": "预测智能与 Train-on-Future", "desc": "把未来变成训练信号", "steps": ["prediction-intelligence", "echo", "chain3"]},
+    {"id": "q8", "title": "AI for Science 的分水岭", "desc": "科研品味可以被测量吗", "steps": ["scientific-intelligence", "spu", "papabenchx", "futurehouse", "chain4"]}
+  ],
+  "sources": {
+    "tiers": [
+      {"id": "primary", "name": "Primary Source · 一手来源", "desc": "公司官网 / 官方博客 / GitHub / arXiv / 官方模型卡。重大技术结论的第一依据。", "color": "#3A729B"},
+      {"id": "secondary", "name": "Secondary Source · 二手来源", "desc": "研究机构、投资机构公开资料、可靠科技媒体的原始采访与独立核查。", "color": "#7663AA"},
+      {"id": "community", "name": "Community Discussion · 社区讨论", "desc": "Reddit / HN / X / 掘金。只用于发现问题，不作为事实依据。", "color": "#6FC0A4"},
+      {"id": "unverified", "name": "Unverified · 传闻", "desc": "匿名说法、无法核实的转述。不作为结论。", "color": "#B35050"}
+    ],
+    "items": [
+      {"tier": "primary", "label": "UniPat 官网", "url": "https://unipat.ai", "note": "使命、9 个 Benchmarks、招聘 15 岗（访问于 2026-11-28）"},
+      {"tier": "primary", "label": "UniPat Blog（14 篇索引）", "url": "https://unipat.ai/blog", "note": "2026-01 至 11 项目时间线"},
+      {"tier": "primary", "label": "SaaS-Bench 博客 / 榜单", "url": "https://unipat.ai/blog/SaaS-Bench", "note": "23 SaaS / 106 任务 / CS 78.3% / RS 31.1%（2026-09-28）"},
+      {"tier": "primary", "label": "ExpertEval 博客", "url": "https://unipat.ai/blog/ExpertEval", "note": "3,213 案例 / 21.83 rubric / 例（2026-05-06）"},
+      {"tier": "primary", "label": "UniScientist 博客", "url": "https://unipat.ai/blog/UniScientist", "note": "4,700+ 样本 / 50+ 学科（2026-03-04）"},
+      {"tier": "primary", "label": "PaperBenchX 博客", "url": "https://unipat.ai/blog/PaperBenchX", "note": "93 任务 / 13.98% Full rate（2026-10-08）"},
+      {"tier": "primary", "label": "SPU 博客", "url": "https://unipat.ai/blog/SciencePredictionUniverse", "note": "116 任务 / 4,207 湿实验（2026-11-12）"},
+      {"tier": "primary", "label": "Echo 博客 / 榜单", "url": "https://unipat.ai/blog/Echo", "note": "EchoZ-1.0 Elo 1034.2（2026-03-27 快照）"},
+      {"tier": "primary", "label": "arXiv:2601.06521 BabyVision", "url": "https://arxiv.org/abs/2601.06521", "note": "视觉基准论文"},
+      {"tier": "primary", "label": "arXiv:2605.15777 SaaS-Bench", "url": "https://arxiv.org/abs/2605.15777", "note": "真实 SaaS 评测论文"},
+      {"tier": "primary", "label": "arXiv:2605.24110 EvoCode-Bench", "url": "https://arxiv.org/abs/2605.24110", "note": "多轮编程评测论文"},
+      {"tier": "primary", "label": "UniPat-AI GitHub 组织", "url": "https://github.com/UniPat-AI", "note": "仓库与许可证核查；组织创建 2025-11-08"},
+      {"tier": "primary", "label": "Qwen3.5 模型卡", "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B", "note": "唯一核到的第三方采用：引用 BabyVision"},
+      {"tier": "primary", "label": "SaaS-Bench issue #16", "url": "https://github.com/UniPat-AI/SaaS-Bench/issues/16", "note": "时区误判，当天关闭"},
+      {"tier": "primary", "label": "BabyVision issue #5", "url": "https://github.com/UniPat-AI/BabyVision/issues/5", "note": "人类测试原始数据，截至 2026-10-22 仍 open"},
+      {"tier": "secondary", "label": "投中网《阿里前实习生，一年估值160亿》", "url": "https://www.chinaventure.com.cn/news/80-20261106-393945.html", "note": "融资'已完成'口径、创始人背景（2026-11-06）"},
+      {"tier": "secondary", "label": "IT之家转述 Bloomberg", "url": "https://finance.sina.com.cn/tech/digi/2026-09-10/doc-iniritas5338947.shtml", "note": "拟领投 3 亿、估值 25 亿、仍在磋商（2026-09-10）"},
+      {"tier": "secondary", "label": "36氪《谁定义好，谁决定下一代》", "url": "https://36kr.com/p/4002702084691847", "note": "判卷权、三道坎、中立性风险（2026-09）"},
+      {"tier": "secondary", "label": "腾讯新闻《数据军备竞赛》", "url": "https://news.qq.com/rain/a/20261120A045BY00", "note": "Scale/Surge/Mercor/Handshake 数字汇总（2026-11-20）"},
+      {"tier": "secondary", "label": "xiaopingfeng UniPat 深度档案", "url": "https://xiaopingfeng.com/graph/neolab/unipat-ai.html", "note": "三层信息分离、GitHub 追问、Unknown 清单（2026-10-22）"},
+      {"tier": "secondary", "label": "jimmy research UniPat 实体卡", "url": "https://www.jimmyresearch.com/entities/unipat-ai", "note": "许可证、下载量、利益冲突分析（2026-09-20 数据）"},
+      {"tier": "secondary", "label": "钛媒体 / 数智奔流", "url": "https://www.tmtpost.com/8135607.html", "note": "独立性质疑（2026-09）"},
+      {"tier": "secondary", "label": "Harbor 介绍", "url": "https://ai.miraheze.org/wiki/Harbor", "note": "54 基准 / Harbor-Index 82 任务"},
+      {"tier": "secondary", "label": "LLM-as-a-Judge Survey", "url": "http://llm-as-a-judge.github.io", "note": "裁判偏差论文合集（EMNLP 2025）"},
+      {"tier": "community", "label": "掘金 SPU 解析", "url": "https://juejin.cn/post/7708010764015255579", "note": "局限分析、0.1% 复现概率"},
+      {"tier": "community", "label": "X @SUPARLUXI 关于 SPU", "url": "https://nitter.perennialte.ch/SUPARLUXI/status/2122140094702530884", "note": "个人解读，不作事实依据"},
+      {"tier": "unverified", "label": "'年初营收突破 1 亿美元'", "url": "https://news.pedaily.cn/202610/570254.shtml", "note": "投资界称'圈内聊起、未官方证实'——标注为传闻"},
+      {"tier": "unverified", "label": "'数据卖给腾讯、阿里、字节'", "url": "https://xiaopingfeng.com/graph/neolab/unipat-ai.html", "note": "匿名说法——标注为传闻"},
+      {"tier": "unverified", "label": "'融资已交割'", "url": "https://xiaopingfeng.com/graph/neolab/unipat-ai.html", "note": "部分媒体标题；未见公司公告与工商原文"}
+    ]
+  }
+}
