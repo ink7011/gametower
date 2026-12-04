@@ -131,22 +131,37 @@ gametower/
         │   └── knowledge-node.md
         └── examples/
             └── unipat-ai/
-                ├── README.md
+                ├── README.md          ← case index (read in this order)
                 ├── world-map.md
-                └── atlas/          ← interactive knowledge atlas (live demo)
+                ├── atlas/             ← interactive knowledge atlas (browse first)
+                └── the-unknown-world/ ← learning system (learn second)
+                    ├── README.md      ← eight design principles + iteration history
+                    ├── demo/          ← self-contained live demo
+                    ├── docs/          ← 01–07 design/iteration documents
+                    ├── src/           ← source (world / learn / guide)
+                    ├── data/          ← 105-node research base (atlas.json)
+                    ├── research/      ← 11 source research documents
+                    ├── assets/
+                    └── screenshots/
 ```
 
 ## Example research
 
 `skills/gametower/examples/unipat-ai/` is a starter world about AI data, evaluation, benchmarks, agents, RL environments, and AI for Science. It demonstrates how a company-specific question can be placed inside a broader industry world.
 
-**Interactive demo:** `examples/unipat-ai/atlas/` turns this research into an explorable knowledge universe — orbital world map, knowledge constellations, 105 linked nodes, global search, quests, and a source library. It is built as a self-contained static site (HTML + CSS + vanilla JS + JSON, no framework, no backend) and is served live on GitHub Pages:
+**Two interactive demos, built to be read in order:**
 
-> **https://ink7011.github.io/gametower/skills/gametower/examples/unipat-ai/atlas/**
+1. **Browse — `examples/unipat-ai/atlas/`** — the knowledge base rendered as an explorable universe: orbital world map, knowledge constellations, 105 linked nodes, global search, quests, and a source library. Start here to *see* what a GameTower research base looks like.
+   Live: <https://ink7011.github.io/gametower/skills/gametower/examples/unipat-ai/atlas/>
 
-The atlas is what a finished GameTower exploration can grow into: start from the skill, build the map, then render it as an interactive product.
+2. **Learn — `examples/unipat-ai/the-unknown-world/`** — the same research base rebuilt as a learning system: a fog-strata world you reveal by exploring, six learning spaces (Home / Journey / Studio / Challenge / My Knowledge / World), a four-state knowledge model (UNSEEN → EXPLORED → UNDERSTANDING → VERIFIED), gap detection, and **Guide**, a rule-transparent learning navigator with learner profiles, route recommendations that state their uncertainty, four teaching modes, and JSON export/import. Its eight design principles and full v1→v3.1 iteration history are documented in `the-unknown-world/README.md` and `docs/01–07`.
+   Live: <https://ink7011.github.io/gametower/skills/gametower/examples/unipat-ai/the-unknown-world/demo/THE_UNKNOWN_WORLD.html>
 
-It is a demonstration — not a fixed schema and not the only valid structure. Any topic can be mapped differently.
+Both are self-contained static sites (HTML + CSS + vanilla JS + JSON — no framework, no backend), served on GitHub Pages and runnable offline by opening the single `demo/` HTML file.
+
+The progression is the point: start from the skill, build the map, then render it as an interactive product — and finally turn the map into a system you can actually learn inside.
+
+These are demonstrations — not a fixed schema and not the only valid structure. Any topic can be mapped differently.
 
 ## Roadmap
 
